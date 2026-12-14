@@ -1,1 +1,0 @@
-# Your-Own-Accessible-Photo-Gallery

@@ -29,7 +29,18 @@
     function unDo() {
       const display = document.getElementById('image');
       display.textContent = 'Hover over or focus on a picture to preview it here.';
-      display.style.backgroundImage = '';
+      display.style.backgroundImage = "url('')";
+    }
+
+    function logPhotoLink(figure) {
+      console.log('Photo URL:', figure.querySelector('img').src);
+    }
+
+    function logPhotoLinkOnKey(event, figure) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        logPhotoLink(figure);
+      }
     }
 
     function addTabFocus() {
@@ -47,15 +58,15 @@
 <body>
   <main>
     <h1>Colors of Nature</h1>
-    <p class="instructions">Explore six nature photographs. Move your mouse over a picture, or use Tab to focus it.</p>
+    <p class="instructions">Explore six nature photographs. Move your mouse over a picture, or use Tab to focus it. Click a photo, or press Enter or Space while it is focused, to print its URL in the browser console.</p>
     <div id="image" aria-live="polite" aria-atomic="true">Hover over or focus on a picture to preview it here.</div>
     <section class="gallery" aria-label="Nature gallery">
-      <figure onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&amp;q=80" alt="Rocky mountain peaks beneath a cloudy sky"><figcaption>Mountain peaks</figcaption></figure>
-      <figure onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&amp;q=80" alt="Sunlight filtering through a dense green forest"><figcaption>Green forest</figcaption></figure>
-      <figure onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()"><img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=800&amp;q=80" alt="Rolling sand dunes in the desert"><figcaption>Desert dunes</figcaption></figure>
-      <figure onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&amp;q=80" alt="Sandy tropical beach beside turquoise water"><figcaption>Tropical beach</figcaption></figure>
-      <figure onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800&amp;q=80" alt="Pink flowers blooming among green leaves"><figcaption>Spring flowers</figcaption></figure>
-      <figure onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()"><img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800&amp;q=80" alt="Stars and a colorful nebula in the night sky"><figcaption>Night sky</figcaption></figure>
+      <figure onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()" onclick="logPhotoLink(this)" onkeydown="logPhotoLinkOnKey(event, this)"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&amp;q=80" alt="Rocky mountain peaks beneath a cloudy sky"><figcaption>Mountain peaks</figcaption></figure>
+      <figure onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()" onclick="logPhotoLink(this)" onkeydown="logPhotoLinkOnKey(event, this)"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&amp;q=80" alt="Sunlight filtering through a dense green forest"><figcaption>Green forest</figcaption></figure>
+      <figure onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()" onclick="logPhotoLink(this)" onkeydown="logPhotoLinkOnKey(event, this)"><img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=800&amp;q=80" alt="Rolling sand dunes in the desert"><figcaption>Desert dunes</figcaption></figure>
+      <figure onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()" onclick="logPhotoLink(this)" onkeydown="logPhotoLinkOnKey(event, this)"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&amp;q=80" alt="Sandy tropical beach beside turquoise water"><figcaption>Tropical beach</figcaption></figure>
+      <figure onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()" onclick="logPhotoLink(this)" onkeydown="logPhotoLinkOnKey(event, this)"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800&amp;q=80" alt="Pink flowers blooming among green leaves"><figcaption>Spring flowers</figcaption></figure>
+      <figure onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()" onclick="logPhotoLink(this)" onkeydown="logPhotoLinkOnKey(event, this)"><img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800&amp;q=80" alt="Stars and a colorful nebula in the night sky"><figcaption>Night sky</figcaption></figure>
     </section>
     <footer><p>Photographs served by Unsplash. An internet connection is required to display them.</p></footer>
   </main>
